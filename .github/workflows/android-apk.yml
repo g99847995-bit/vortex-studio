@@ -17,7 +17,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
       - name: Install and build web
         run: |
           npm install
