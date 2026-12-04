@@ -1,0 +1,7 @@
+{
+  "appId": "com.vortexstudio.editor",
+  "appName": "Vortex Studio",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false }
+}

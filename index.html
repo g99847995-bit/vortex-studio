@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b12">
+<link rel="manifest" href="/manifest.webmanifest">
+<title>Vortex Studio</title>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">◈ VORTEX <b>STUDIO</b></div>
+    <span>Новый проект · локально</span>
+    <button id="export" class="primary">Экспорт MP4</button>
+  </header>
+  <main>
+    <aside class="panel">
+      <h3>Медиатека</h3>
+      <label class="import">＋ Импортировать файлы<input id="files" type="file" accept="video/*,audio/*,image/*" multiple hidden></label>
+      <div id="media" class="media"></div>
+    </aside>
+    <section class="center">
+      <div class="panel">
+        <h3>Предпросмотр <small id="meta">Нет клипа</small></h3>
+        <div class="stage"><video id="video" controls playsinline></video><div id="empty">Импортируй видео и добавь его на таймлайн</div></div>
+      </div>
+      <div class="panel">
+        <h3>Параметры выбранного клипа</h3>
+        <div class="controls">
+          <label>Начало (сек.)<input id="start" type="number" min="0" step=".1" value="0"></label>
+          <label>Конец (сек.)<input id="end" type="number" min="0" step=".1" value="0"></label>
+          <label>Скорость<select id="speed"><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select></label>
+          <label class="check"><input id="mute" type="checkbox"> Без звука</label>
+          <button id="apply">Применить</button>
+          <button id="remove">Удалить клип</button>
+        </div>
+      </div>
+    </section>
+    <aside class="panel">
+      <h3>Инструменты</h3>
+      <div class="tools">
+        <button id="split">✂ Разделение <small>В позиции кадра</small></button>
+        <button disabled>◇ Ключевые кадры <small>Следующий этап</small></button>
+        <button disabled>◐ Цветокоррекция <small>Следующий этап</small></button>
+        <button disabled>✧ Эффекты и фильтры <small>Следующий этап</small></button>
+        <button disabled>T Текст и субтитры <small>Следующий этап</small></button>
+        <button disabled>♫ Аудиоинструменты <small>Следующий этап</small></button>
+        <button disabled>✦ ИИ-инструменты <small>Следующий этап</small></button>
+      </div>
+    </aside>
+  </main>
+  <section class="panel timeline">
+    <div class="timelinehead"><h3>Таймлайн <small id="total">00:00.0</small></h3><div><button id="add">＋ Добавить выбранное</button><button id="clear">Очистить</button></div></div>
+    <div class="trackname">ВИДЕО 1</div>
+    <div id="track" class="track"></div>
+    <div class="trackname audio">АУДИО</div>
+    <div class="audiotrack">Аудиодорожка — следующий этап</div>
+  </section>
+  <footer id="status">Готово к работе · Файлы остаются на устройстве</footer>
+  <div id="modal" class="modal hidden">
+    <div class="dialog">
+      <h3>Экспорт</h3>
+      <label class="resrow">Разрешение
+        <select id="res"><option value="854x480">480p</option><option value="1280x720" selected>720p</option><option value="1920x1080">1080p</option></select>
+      </label>
+      <p id="msg">Подготовка...</p>
+      <progress id="progress" max="1" value="0"></progress>
+      <div class="dialogbtns"><button id="run" class="primary">Начать</button><button id="close">Закрыть</button></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
